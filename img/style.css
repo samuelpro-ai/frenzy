@@ -1,0 +1,127 @@
+form{
+    text-align: center;
+    width: 25%;
+    
+    padding-top: 70px;
+    padding-bottom: 70px;
+    border: 1px solid black;
+    padding: 30px 40px;
+    position: relative;
+    left: 30%;
+    top: 180px;
+    border-radius: 11px;
+}
+form h1{
+   
+    font-size: 25px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-transform: uppercase;
+}
+form input{
+    display: block;
+    position: relative;
+    left: 10%;
+    border: 1px solid ;
+    padding: 10px 50px;
+    width: 60%;
+    border-radius: 22px;
+    text-align: center;
+    margin-top: 20px;
+}
+form  label{
+    color: rgb(32, 31, 31);
+    text-align: left;
+    font-size: 15px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-transform: capitalize;
+}
+
+button{
+    background-color:#df71ae;
+    margin-top: 10px;
+    border: 2px solid white;
+    width: 40%;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+button:hover{
+    border: 2px solid black;
+}
+button:active{
+        background-color: black;
+            color: white;
+}
+
+
+.bg{
+    background-color: rgb(94, 89, 89);
+}
+.bg ul{
+    background-color: white;
+    width: 50%;
+    position: relative;
+    left: 20%;
+    height: 50%;
+    padding: 10px 50px;
+    border-radius: 9px;
+    box-shadow: 0px 0px 40px;
+}
+ul li{
+    display: flex;
+}
+ul .ed{
+    font-size: 29px ;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-transform: uppercase;
+    color: rgb(246, 53, 53);
+}
+img{
+    width: 10%;
+}
+ul div a{
+    text-decoration: none;
+    color: black;
+    text-align: center;
+    padding-bottom: 2px;
+    background-color: #df71ae;
+  width: 40%;
+  padding: 10px 40px;
+  font-size: 15px;
+  border-radius: 9px;
+  border: 2px solid white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+    margin-right: 30px;
+}
+
+ul div a:hover{
+    border: 2px solid black;
+}
+ul div a:active{
+    box-shadow: 0px 0px 20px;
+    color:white;
+    background-color: black;
+}
+
+ul div{
+  position: relative;
+  left: 42%;
+  top: -45px;
+}
+.news{
+    text-decoration: none;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: rgb(136, 135, 135);
+}
+.news li{
+    border: 0.5px solid white;
+}
+.news li:hover{
+    border: 0.5px solid ;
+    box-shadow: 0px 0px 25px;
+    transition: 1s;
+}
+ul p{
+text-align: center;
+text-transform: capitalize;
+}

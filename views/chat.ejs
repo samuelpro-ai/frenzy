@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with <%= otherUser.username %>
+    </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f9fafb;
+            color: #333;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #fff;
+            border-right: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.2rem;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: -260px;
+            /* hidden by default */
+            z-index: 300;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.show {
+            left: 0;
+        }
+
+        .sidebar .logo img {
+            width: 45%;
+            margin-bottom: 2rem;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav a {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #444;
+            transition: 0.3s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .user-box {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+
+        .user-box img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 250;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Topbar */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 200;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 22px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-top: 65px;
+            margin-left: 0;
+            transition: margin-left 0.3s ease;
+            width: 100%;
+        }
+
+        .chat-header {
+            padding: 15px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        #messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f4f6f8;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 20px;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+        }
+
+        .sent {
+            align-self: flex-end;
+            background: #2563eb;
+            color: #fff;
+            border-bottom-right-radius: 6px;
+        }
+
+        .received {
+            align-self: flex-start;
+            background: #fff;
+            color: #333;
+            border-bottom-left-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Chat actions */
+        .chat-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .chat-form input[type="text"] {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .chat-form button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-form button:hover {
+            background: #1d4ed8;
+        }
+
+        .together {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 25px;
+            background: #6c757d;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .together:hover {
+            background: #5a6268;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .sidebar {
+                left: -260px;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+    <div>
+        <style>
+            .log {
+                color: #0056b3;
+                font-size: 40px;
+                margin-bottom: 60px;
+            }
+        </style>
+        <h4 class="log">Frenzy</h4>
+        <nav class="nav">
+            <a href="/" class="active">Homepage</a>
+            <a href="/dashboard">Freinds</a>
+            <a href="/user">Profile</a>
+            <a href="/inbox">Inbox</a>
+
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+        <div class="user-box">
+            <div><strong>
+                    hello <%= user.username %>
+                </strong></div>
+            <small>😉</small>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <h1>Chat Box</h1>
+        <style>
+            .boost-btn {
+                display: inline-block;
+                margin-top: 1rem;
+                padding: 0.8rem 1.5rem;
+                background: #f59e0b;
+                color: #fff;
+                font-weight: 600;
+                border: none;
+                border-radius: 0.6rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .boost-btn:hover {
+                background: #d97706;
+                transform: scale(1.05);
+            }
+        </style>
+    </div>
+
+    <!-- Main -->
+    <main class="main">
+        <div class="chat-header">
+            Chatting with <%= otherUser.username %>
+        </div>
+
+        <div id="messages">
+            <% message.forEach(msg=> { %>
+                <div class="message <%= msg.senderId._id.toString() === user._id.toString() ? 'sent' : 'received' %>">
+                    <%= msg.content %>
+                </div>
+                <% }) %>
+        </div>
+
+        <div class="chat-actions">
+            <form class="chat-form" id="chatForm" action="/chat/<%= otherUser._id %>" method="POST">
+                <input type="text" id="content" name="content" placeholder="Type a message..." required>
+                <button type="submit">Send</button>
+            </form>
+           
+        </div>
+    </main>
+    <!-- put near bottom of chat.ejs, before </body> -->
+   - put near bottom of chat.ejs, before </body> -->
+
+   <script src="/socket.io/socket.io.js"></script>
+
+<script>
+    const socket = io();
+
+    const userId = "<%= user._id %>";          // logged-in user
+    const receiverId = "<%= otherUser._id %>"; // the person you're chatting with
+
+    // Join user's personal room
+    socket.emit("join", { userId });
+
+    // Form submit (send message)
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("content");
+    const messagesDiv = document.getElementById("messages");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const text = input.value.trim();
+        if (!text) return;
+
+        // Emit through socket
+        socket.emit("chatMessage", {
+            receiverId,
+            content: text
+        });
+
+        input.value = "";
+    });
+
+    // Receive new message from server
+    socket.on("newMessage", (msg) => {
+
+        // determine if message is sent or received
+        const isSent = msg.senderId._id === userId;
+
+        const div = document.createElement("div");
+        div.classList.add("message", isSent ? "sent" : "received");
+        div.textContent = msg.content;
+
+        messagesDiv.appendChild(div);
+
+        // auto-scroll
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    });
+
+    // Scroll to bottom on load
+    window.onload = () => {
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    };
+</script>
+
+
+    <script>
+        const hamburger = document.getElementById("hamburger");
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+
+        // Toggle sidebar
+        hamburger.addEventListener("click", () => {
+            sidebar.classList.toggle("show");
+            overlay.classList.toggle("show");
+        });
+
+        // Close sidebar when overlay is clicked
+        overlay.addEventListener("click", () => {
+            sidebar.classList.remove("show");
+            overlay.classList.remove("show");
+        });
+
+        // Auto scroll to bottom
+        window.onload = function () {
+            const messagesDiv = document.getElementById("messages");
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        };
+    </script>
+</body>
+
+</html>

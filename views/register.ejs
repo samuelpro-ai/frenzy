@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Frenzy</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f3f4f6;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            width: 380px;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+            animation: fadeIn .8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: .3rem;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: .8rem;
+            margin-bottom: .7rem;
+            border: 1px solid #d1d5db;
+            border-radius: .5rem;
+            outline: none;
+            transition: border .2s;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        .error-msg {
+            font-size: 0.85rem;
+            color: #dc2626;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: .9rem;
+            background: #2563eb;
+            border: none;
+            border-radius: .5rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 1rem;
+            color: #555;
+        }
+
+        .bottom-text a {
+            color: #2563eb;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Create Account</h1>
+
+        <form id="registerForm" action="/register" method="POST">
+
+            <label>Your Username</label>
+            <input type="text" name="username" placeholder="Choose a username" required>
+
+            <label>Your Phone Number</label>
+            <input type="number" id="phoneInput" name="number" placeholder="Enter phone number" required>
+            <p class="error-msg" id="phoneError">Phone number must be at least 8 digits.</p>
+
+            <label>Your Password</label>
+            <input type="password" name="password" placeholder="Create a password" required>
+
+            <button type="submit">Register</button>
+
+            <p class="bottom-text">
+                Already have an account?
+                <a href="/login">Login</a>
+            </p>
+
+        </form>
+    </div>
+
+
+    <script>
+        const phoneInput = document.getElementById("phoneInput");
+        const phoneError = document.getElementById("phoneError");
+        const form = document.getElementById("registerForm");
+
+        // Real-time validation
+        phoneInput.addEventListener("input", () => {
+            if (phoneInput.value.length < 8) {
+                phoneError.style.display = "block";
+                phoneInput.style.borderColor = "#dc2626";
+            } else {
+                phoneError.style.display = "none";
+                phoneInput.style.borderColor = "#2563eb";
+            }
+        });
+
+        // Prevent form submission if phone number is invalid
+        form.addEventListener("submit", (e) => {
+            if (phoneInput.value.length < 8) {
+                e.preventDefault();
+                phoneError.style.display = "block";
+                phoneInput.style.borderColor = "#dc2626";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
